@@ -70,3 +70,7 @@
 ### 3.4 Logout handling
 - Logout button in header, on click, call firebase signOut API
 
+### 3.5 Get User profile | display name
+- After user sign up, update the profile with display name using `updateProfile` API from firebase/auth
+- After user sign in, get the display name from `user.displayName` and update the store with this info, so that it can be used in other components like header etc.
+- use auth.currentUser to get the updated user info after login, and update the store with this info. 

@@ -1,14 +1,17 @@
 import { useRef, useState } from "react"
 import Header from "../components/Header"
 import { checkValidData } from "../utils/validate";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { addUser } from "../store/userSlice";
 
 const Login = () => {
     const [isSignInForm, setIsSignInForm] = useState(true);
     const [isError, setIsError] = useState(null);
     const navigate = useNavigate();
+    const dispatch = useDispatch();
 
     // Refs for form inputs
     const fullName = useRef(null);
@@ -38,7 +41,18 @@ const Login = () => {
                 .then((userCredential) => {
                     const user = userCredential.user;
                     console.log(user);
-                    navigate("/browse");
+                    // Update profile with full name if provided
+                    updateProfile(user, {
+                        displayName: fullName.current.value,  
+                        photoURL: "https://avatars.githubusercontent.com/u/105908157?v=4&size=64"
+                    }).then(() => {
+                        // Get the updated user information from auth.currentUser and dispatch to Redux store
+                        const {uid, email, displayName, photoURL} = auth.currentUser;
+                        dispatch(addUser({uid, email, displayName, photoURL}));
+                        navigate("/browse");
+                    }).catch((error) => {
+                        setIsError(error.message);
+                    });
                 })
                 .catch((error) => {
                     const errorCode = error.code;

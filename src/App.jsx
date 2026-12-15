@@ -26,8 +26,8 @@ function App() {
       onAuthStateChanged(auth, (user) => {
           if (user) {
               // User is signed in
-              const {uid, email, displayName} = user;
-              dispatch(addUser({uid, email, displayName}))
+              const {uid, email, displayName, photoURL} = user;
+              dispatch(addUser({uid, email, displayName, photoURL}))
               // navigate("/browse") // use this if this cmp is wrapped in BrowserRouter, else use in Login.jsx after successful login
           } else {
               // User is signed out
