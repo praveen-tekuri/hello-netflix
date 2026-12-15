@@ -24,3 +24,33 @@
 - Reusing the form for sign up and sign in
 - Used useRef for accessing the DOM elements (inputs)
 - Used RegEx for validations
+
+### 3.1 firebase` for authentication 
+- Setup Firebase 
+    - Add Firebase to your app
+    - Select Web
+    - Register app With repo name and adjust hosting url;
+    - Add firebase SDK ⤵
+    - `npm install firebase`
+    - Configure application to connect firebase
+        - create firebase.js & add the configuration provided in the steps;
+
+- Deploy App to Production
+    - `npx --package=firebase-tools firebase login`
+    - To initialize your Firebase project:
+        - `npx --package=firebase-tools firebase init`
+    - To deploy your app:
+        - `npx --package=firebase-tools firebase deploy`
+
+    - Select these options in terminal;
+        - Hosting: Set up deployments for static web apps
+        - Use an existing project
+        - Choose project
+        - What do you want to use as your public directory? dist (for vite)
+        - Configure as a single-page app (rewrite all urls to /index.html)? No
+        - Set up automatic builds and deploys with GitHub? No
+        - Would you like to install agent skills for Firebase? (Y/n) No
+    - To Deploy the app;
+        - `npm run build `
+        - `npx --package=firebase-tools firebase deploy`
+        - It will give the Hosting url to check the application, you can map your own domain.
