@@ -31,7 +31,8 @@ body {
 .login{
     position: relative;
     &__form{
-        width: 25%; margin: auto; margin-top: 6rem; opacity: .9;
+        width: 30%; margin: auto; margin-top: 6rem; opacity: .8;
+        background-color: black; padding: 6rem 4rem; 
         input{
             display: block; margin: 0 0  1.5rem;
             padding: 1.5rem; width: 100%; font-size: 1.6rem;
@@ -47,5 +48,8 @@ body {
         p{
             color: white; font-size: 2rem; cursor: pointer;
         }
+    }
+    &__error{
+        text-align: center; color: red; font-size: 1.6rem; font-weight: 600;
     }
 }
