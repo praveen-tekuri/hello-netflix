@@ -54,3 +54,10 @@
         - `npm run build `
         - `npx --package=firebase-tools firebase deploy`
         - It will give the Hosting url to check the application, you can map your own domain.
+
+### 3.2 Create Authentication & Sign Up User account
+- Create authentication by visiting the authentication link in firebase
+- Select type (email/password) and enable it
+- Search Authentication in firebase => web => Manage users
+    - Create a password-based account
+    - Sign in a user with an email address and password

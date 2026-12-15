@@ -1,17 +1,22 @@
 import { useRef, useState } from "react"
 import Header from "../components/Header"
 import { checkValidData } from "../utils/validate";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../utils/firebase";
 
 const Login = () => {
     const [isSignInForm, setIsSignInForm] = useState(true);
     const [isError, setIsError] = useState(null);
 
+    // Refs for form inputs
     const fullName = useRef(null);
     const email = useRef(null);
     const password = useRef(null);
 
+    // Toggle between Sign In and Sign Up forms
     const toggleSignInForm = () => setIsSignInForm(!isSignInForm);
     
+    // Handle form submission
     const handleButtonClick = () => {
        const validation = checkValidData(
                 email.current.value, 
@@ -20,6 +25,37 @@ const Login = () => {
                 isSignInForm
             );
        setIsError(validation);
+
+       // If validation fails, do not proceed with Firebase Authentication
+       if(validation) return;
+
+       // Firebase Authentication logic
+       if(!isSignInForm){
+            // Sign up logic
+            createUserWithEmailAndPassword(auth, email.current.value, password.current.value)
+                .then((userCredential) => {
+                    const user = userCredential.user;
+                    console.log(user);
+                })
+                .catch((error) => {
+                    const errorCode = error.code;
+                    const errorMessage = error.message;
+                    setIsError(errorCode + errorMessage)
+                });
+       }else{
+            // Sign in logic
+            signInWithEmailAndPassword(auth, email.current.value, password.current.value)
+                .then((userCredential) => {
+                    const user = userCredential.user;
+                    console.log(user);
+                })
+                .catch((error) => {
+                    const errorCode = error.code;
+                    const errorMessage = error.message;
+                    setIsError(errorCode + errorMessage)
+                });
+            }
+
     }
     return (
         <div className="login">
