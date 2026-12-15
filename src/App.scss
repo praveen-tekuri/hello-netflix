@@ -53,3 +53,26 @@ body {
         text-align: center; color: red; font-size: 1.6rem; font-weight: 600;
     }
 }
+.main{
+    &__header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: black;
+        padding: 1rem 2rem;
+        .profile{
+            display: flex;
+            align-items: center;
+            gap: 1rem; 
+            img{
+                border-radius: 50%;
+            }
+        }
+        button{
+            border: 0;
+            background-color: red;
+            color: white;
+            padding: 1rem; cursor: pointer;
+        }
+    }
+}
