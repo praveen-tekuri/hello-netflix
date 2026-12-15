@@ -13,3 +13,39 @@ body {
   padding: 0;
 }
 
+.header{
+    &__logo{
+        width: 30rem; padding: 3rem;
+        img{
+            width: 100%;
+        }
+    }
+    &__bg-image{
+        position: absolute; top: 0; z-index: -1; 
+        img{
+            width: 100%; 
+        }
+    }
+}
+
+.login{
+    position: relative;
+    &__form{
+        width: 25%; margin: auto; margin-top: 6rem; opacity: .9;
+        input{
+            display: block; margin: 0 0  1.5rem;
+            padding: 1.5rem; width: 100%; font-size: 1.6rem;
+        }
+        button{
+            background-color: red;
+            width: 100%; padding: 1.6rem 1rem; font-weight: 600;
+            color: white; border: 0; font-size: 1.6rem; cursor: pointer;
+        }
+    }
+    &__link{
+        text-align: center;
+        p{
+            color: white; font-size: 2rem; cursor: pointer;
+        }
+    }
+}

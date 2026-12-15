@@ -20,3 +20,5 @@
 - NetflixGPT
     - SearchBar
     - Movie Suggestions
+## 3. Sign In / Sign up form
+- Reusing the form for sign up and sign in
