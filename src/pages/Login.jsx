@@ -3,10 +3,12 @@ import Header from "../components/Header"
 import { checkValidData } from "../utils/validate";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../utils/firebase";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
     const [isSignInForm, setIsSignInForm] = useState(true);
     const [isError, setIsError] = useState(null);
+    const navigate = useNavigate();
 
     // Refs for form inputs
     const fullName = useRef(null);
@@ -36,6 +38,7 @@ const Login = () => {
                 .then((userCredential) => {
                     const user = userCredential.user;
                     console.log(user);
+                    navigate("/browse");
                 })
                 .catch((error) => {
                     const errorCode = error.code;
@@ -48,6 +51,7 @@ const Login = () => {
                 .then((userCredential) => {
                     const user = userCredential.user;
                     console.log(user);
+                    navigate("/browse");
                 })
                 .catch((error) => {
                     const errorCode = error.code;

@@ -61,3 +61,10 @@
 - Search Authentication in firebase => web => Manage users
     - Create a password-based account
     - Sign in a user with an email address and password
+### 3.3 Update store with user info
+- npm install @reduxjs/toolkit react-redux
+- Created redux store with userSlice
+- After login, logout update the store
+- Instead of dispatching actions in multiple places, firebase gives utility i.e `onAuthStateChanged`
+    - Whenever user signout, signin, creating an user etc, i.e every time authState changes, this API will be called automatically, and you want to do something after this like updating the store etc, this API can be used. Call this API in root level only once after the component rendered.
+
