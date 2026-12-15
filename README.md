@@ -77,3 +77,4 @@
 
 ### 3.6 Fixes
 - FIX 1: if the user is not logged in and tries to access the browse page, it should redirect to login page. If the user is already logged in and tries to access the login page, it should redirect to browse page. Move the logic to Header component as it is available in all pages. and unsubscribe the onAuthStateChanged listener when the component unmounts to avoid memory leaks.
+- FIX 2: Always add hardcoded values to the constant file 

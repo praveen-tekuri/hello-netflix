@@ -5,6 +5,7 @@ import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfi
 import { auth } from "../utils/firebase";
 import { useDispatch } from "react-redux";
 import { addUser } from "../store/userSlice";
+import { AVATAR_URL } from "../utils/constants";
 
 const Login = () => {
     const [isSignInForm, setIsSignInForm] = useState(true);
@@ -41,7 +42,7 @@ const Login = () => {
                     // Update profile with full name if provided
                     updateProfile(user, {
                         displayName: fullName.current.value,  
-                        photoURL: "https://avatars.githubusercontent.com/u/105908157?v=4&size=64"
+                        photoURL: AVATAR_URL
                     }).then(() => {
                         // Get the updated user information from auth.currentUser and dispatch to Redux store
                         const {uid, email, displayName, photoURL} = auth.currentUser;
