@@ -5,8 +5,9 @@ import { signOut } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { API_OPTIONS, NOW_PLAYING_API } from "../utils/constants";
 import { useEffect } from "react";
-import { addNowPlaying } from "../store/moviesSlice";
+import { addNowPlaying, addTopRated, addUpcoming } from "../store/moviesSlice";
 import BannerVideoContainer from "../components/BannerVideoContainer";
+import MoviesContainer from "../components/MoviesContainer";
 
 const Browse = () => {
   const user = useSelector((store) => store.user);
@@ -28,8 +29,30 @@ const Browse = () => {
     dispatch(addNowPlaying(json?.results));
   }
 
+  // Get Top Rated movies and update the moviesSlice
+  const fetchTopRated = async() => {
+    const resp = await fetch("https://api.themoviedb.org/3/movie/top_rated?language=en-US&page=1", API_OPTIONS);
+    const json = await resp.json();
+    dispatch(addTopRated(json?.results));
+  }
+  
+  // Get Popular movies and update the moviesSlice
+  const fetchUpcoming = async() => {
+    const resp = await fetch("https://api.themoviedb.org/3/movie/upcoming?language=en-US&page=1", API_OPTIONS);
+    const json = await resp.json();
+    dispatch(addUpcoming(json?.results));
+  }
+  
   useEffect(() => {
     fetchNowPlaying();
+  },[])
+
+  useEffect(() => {
+    fetchTopRated();
+  },[])
+
+  useEffect(() => {
+    fetchUpcoming();
   },[])
 
   return (
@@ -44,6 +67,9 @@ const Browse = () => {
         </div>
         <div className="main__banner-container">
             <BannerVideoContainer/>
+        </div>
+        <div className="main__movies-container">
+            <MoviesContainer/>
         </div>
     </div>
   )

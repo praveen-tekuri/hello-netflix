@@ -88,3 +88,6 @@
 ### 4.1 Fetching data from TMDB API
 - Fetch the data from TMDB API using fetch API and store it in the state.
 - Display Banner video, title, description, and controls.
+### 4.2 Fetching Top rated & popular movies
+- Fetch the data from TMDB API using fetch API and store it in the state.
+- Display the movies in a grid format using MovieCard component.

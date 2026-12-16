@@ -106,4 +106,20 @@ body {
             }
         }
     }
+    &__movies-container{
+        margin: 3rem 0 0;
+        padding: 0 2rem;
+        .movies-list{
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            overflow-x: scroll;
+            gap: 2rem;
+            .movie-card{
+                img{
+                   width: 250px;
+                }
+            }
+        }
+    }
 }

@@ -6,12 +6,10 @@ export const BG_URL = "https://assets.nflxext.com/ffe/siteui/vlv3/8bb27017-c41b-
 export const NOW_PLAYING_API = "https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1'"
 export const VIDEO_API = "https://api.themoviedb.org/3/movie/movie_id/videos?language=en-IN'"
 
-
-
 export const API_OPTIONS = {
   method: 'GET',
   headers: {
     accept: 'application/json',
-    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0ZmVmYjQ4MjEzNDc3ZjU4NmQ1YmE2NzM3YjkyMjhlMSIsIm5iZiI6MTc5NzM1NTk5MC44NjUsInN1YiI6IjZiMjE3OWQ2NzY4MTczOGZjZjVjNzhjZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.YO_RKmN8A7PpiIsXZCyu2fD0TFeK6TCBOV1k5k3TZ5k'
+    Authorization: import.meta.env.VITE_TMDB_API_KEY
   }
 };
