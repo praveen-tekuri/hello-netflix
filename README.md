@@ -78,3 +78,13 @@
 ### 3.6 Fixes
 - FIX 1: if the user is not logged in and tries to access the browse page, it should redirect to login page. If the user is already logged in and tries to access the login page, it should redirect to browse page. Move the logic to Header component as it is available in all pages. and unsubscribe the onAuthStateChanged listener when the component unmounts to avoid memory leaks.
 - FIX 2: Always add hardcoded values to the constant file 
+
+## 4. TMDB API
+- Use it for free
+- Login with an account
+- Edit Profile => API => (Create if not yet done) Find API key & API read access token.
+- https://developer.themoviedb.org/reference/getting-started
+- In react app (dev), in the console everything happens twice because of `strict mode`
+### 4.1 Fetching data from TMDB API
+- Fetch the data from TMDB API using fetch API and store it in the state.
+- Display Banner video, title, description, and controls.
