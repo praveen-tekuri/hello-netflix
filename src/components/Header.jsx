@@ -1,4 +1,4 @@
-import { onAuthStateChanged } from "firebase/auth";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux"
 import { auth } from "../utils/firebase";
@@ -10,6 +10,15 @@ const Header = () => {
   const user = useSelector((store) => store.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+    // Handle user sign out
+    const handleSignOut = () => {
+        signOut(auth).then(() => {
+            dispatch(removeUser());
+        }).catch((error) => {
+            console.log(error);
+        });
+    }
 
   useEffect(() => {
       // It will be called whenever the authentication state changes (user signs in or out)
@@ -33,9 +42,14 @@ const Header = () => {
         <div className="header__logo">
             <img src={LOGO_URL} alt="logo" />
         </div>
-        {!user && <div className="header__bg-image">
+        {!user && (<div className="header__bg-image">
             <img src={BG_URL} alt="bg-image" />
-        </div>}
+        </div>)}
+         {user && (<div className="profile">
+            <img className="profile__image" src={`${user?.photoURL}`} alt="profile" />
+            <p className="profile__name">{user?.displayName}</p>
+            <button onClick={handleSignOut}>Sign Out</button>
+        </div>)}
     </div>
   )
 }

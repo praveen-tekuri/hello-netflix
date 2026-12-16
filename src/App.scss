@@ -14,6 +14,8 @@ body {
 }
 
 .header{
+    display: flex; justify-content: space-between; align-items: center; 
+    background-color: black; padding: .5rem 2rem; 
     &__logo{
         width: 30rem; padding: 3rem;
         img{
@@ -21,10 +23,20 @@ body {
         }
     }
     &__bg-image{
-        position: absolute; top: 0; z-index: -1; 
+        position: absolute; top: 0; z-index: -1; left: 0;
         img{
             width: 100%; 
         }
+    }
+    .profile{
+        display: flex; align-items: center; gap: 1rem;
+        &__name{
+            color: white; font-size: 1.6rem;
+        }
+    }
+    button{
+           border: 0; background-color: red; color: white; 
+           padding: 1rem; cursor: pointer;
     }
 }
 
@@ -54,30 +66,6 @@ body {
     }
 }
 .main{
-    &__header{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background-color: black;
-        padding: 1rem 2rem;
-        .profile{
-            display: flex;
-            align-items: center;
-            gap: 1rem; 
-            &__image{
-                border-radius: 50%;
-            }
-            &__name{
-                color: white; font-size: 1.6rem;
-            }
-        }
-        button{
-            border: 0;
-            background-color: red;
-            color: white;
-            padding: 1rem; cursor: pointer;
-        }
-    }
     &__banner-container{
         position: relative;
         .banner{
@@ -101,20 +89,15 @@ body {
                     pointer-events: none; 
                 }
                 iframe{
-                    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
                 }
             }
         }
     }
     &__movies-container{
-        margin: 3rem 0 0;
-        padding: 0 2rem;
+        margin: 3rem 0 0; padding: 0 2rem;
         .movies-list{
-            display: flex;
-            flex-direction: row;
-            flex-wrap: nowrap;
-            overflow-x: scroll;
-            gap: 2rem;
+            display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: scroll; gap: 2rem;
             .movie-card{
                 img{
                    width: 250px;

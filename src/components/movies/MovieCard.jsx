@@ -1,9 +1,10 @@
+import { CDN_IMAGE_URL } from "../../utils/constants";
 
 const MovieCard = ({posterPath}) => {
   if(!posterPath) return null;
   return (
     <div className="movie-card">
-        <img src={"https://image.tmdb.org/t/p/w500/" + posterPath} alt="" />
+        <img src={CDN_IMAGE_URL + posterPath} alt="" />
     </div>
   )
 }

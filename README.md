@@ -91,3 +91,8 @@
 ### 4.2 Fetching Top rated & popular movies
 - Fetch the data from TMDB API using fetch API and store it in the state.
 - Display the movies in a grid format using MovieCard component.
+### 4.2 Refactoring the code
+- Create custom hooks for API calls
+- Add hardcoded values to the constant file
+- Update the folder structure
+- Refactor the code changes

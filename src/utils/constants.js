@@ -6,6 +6,10 @@ export const BG_URL = "https://assets.nflxext.com/ffe/siteui/vlv3/8bb27017-c41b-
 export const NOW_PLAYING_API = "https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1'"
 export const VIDEO_API = "https://api.themoviedb.org/3/movie/movie_id/videos?language=en-IN'"
 
+export const TOP_RATED_API = "https://api.themoviedb.org/3/movie/top_rated?language=en-US&page=1"
+export const UPCOMING_API = "https://api.themoviedb.org/3/movie/upcoming?language=en-US&page=1"
+export const CDN_IMAGE_URL = "https://image.tmdb.org/t/p/w500/"
+
 export const API_OPTIONS = {
   method: 'GET',
   headers: {

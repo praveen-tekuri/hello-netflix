@@ -5,9 +5,9 @@ const MoviesContainer = () => {
   const {nowPlaying, topRated, upComing} = useSelector((store) => store.movies);
   return (
     <>
-        <MoviesList title={"Popular"} movies={nowPlaying}/>
-        <MoviesList title={"Top Rated"} movies={topRated}/>
-        <MoviesList title={"Upcoming"} movies={upComing}/>
+        <MoviesList title={"Popular Movies"} movies={nowPlaying}/>
+        <MoviesList title={"Top Rated Movies"} movies={topRated}/>
+        <MoviesList title={"Upcoming Movies"} movies={upComing}/>
     </>
   )
 }
